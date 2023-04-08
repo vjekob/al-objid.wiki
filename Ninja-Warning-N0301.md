@@ -11,7 +11,7 @@ When you see this warning you must resolve it as soon as possible to avoid objec
 To resolve this situation:
 * Double-click the warning in the **Problems** window
 * Click the code actions icon next to the object declaration
-* From the **Quick Fix...** drop-down menu, click **Ninja: Consume this object ID**
+* From the **Quick Fix...** drop-down menu, click **Ninja: Store ID assignment**
 
 ## How to avoid this warning?
 
