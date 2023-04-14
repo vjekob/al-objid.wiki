@@ -8,7 +8,15 @@ The **Reclaim object ID** feature in AL Object ID Ninja allows developers to rel
 
 ## Dangers of Reclaiming Object IDs
 
-It is important to note that not all "lost" object IDs can be reclaimed. It is possible that one developer may see an object ID as "lost", while in fact it has been assigned by another developer in their local branch and has not yet been pushed and integrated into the mainline. In such cases, developers need to first check that the ID is not in use by any local or remote branches before reclaiming it. Reclaiming an ID that is already in use can cause conflicts and errors during merge.
+It is important to note that not all "lost" object IDs can be reclaimed.
+
+### Work in another branch (by another developer)
+
+It is possible that one developer may see an object ID as "lost", while in fact it has been assigned by another developer in their local branch and has not yet been pushed and integrated into the mainline. In such cases, developers need to first check that the ID is not in use by any local or remote branches before reclaiming it. Reclaiming an ID that is already in use can cause conflicts and errors during merge.
+
+### App pools
+
+App pools share the same object ID ranges, however each app only "sees" objects present in that app. When one app consumes an ID from the common range, other apps in the pool will see this object as "lost". When you are working in an app pool, you may still reclaim object IDs, however you need to be extra careful not to cause build conflicts, or - more likely - deployment conflict.
 
 ## Conclusion
 
